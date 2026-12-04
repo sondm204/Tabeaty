@@ -13,7 +13,11 @@ const extensions = [
     link: false, strike: false, underline: false,
   }),
   TaskList,
-  TaskItem.configure({ nested: true }),
+  TaskItem.configure({
+    nested: true,
+    // The editable node view needs this too so the checklist CSS matches it.
+    HTMLAttributes: { 'data-type': 'taskItem' },
+  }),
 ]
 
 export default function RichNote({ value, fontSize, autofocus, onChange }: {
